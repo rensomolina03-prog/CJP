@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isSuperAdmin() {
+      return request.auth != null && (
+        request.auth.token.email == "nerom685@gmail.com" && request.auth.token.email_verified == true
+      );
+    }
+
+    // Sedes
+    match /sedes/{sedeId} {
+      allow read: if true; 
+      allow write: if true; // Allow for prototype setup
+    }
+
+    // Usuarios
+    match /usuarios/{userId} {
+      allow read: if true; 
+      allow create, update: if true; 
+      allow delete: if true; // Allow for prototype setup
+    }
+
+    // Reportes
+    match /reportes/{reportId} {
+      allow read: if true; 
+      allow create, update, delete: if true; 
+    }
+
+    // Listas
+    match /listas/{listaId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}

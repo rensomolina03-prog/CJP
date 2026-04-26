@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "Sede": {
+      "title": "Sede",
+      "description": "Jurisdicción o institución judicial (ej. Caracas, Dto. Capital).",
+      "type": "object",
+      "properties": {
+        "nombre": { "type": "string", "description": "Nombre oficial de la sede." },
+        "ubicacion": { "type": "string", "description": "Ubicación geográfica." },
+        "creadoEn": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nombre"]
+    },
+    "Usuario": {
+      "title": "Usuario",
+      "description": "Perfil de usuario con roles y asignación de sede.",
+      "type": "object",
+      "properties": {
+        "nombre": { "type": "string" },
+        "usuario": { "type": "string", "description": "Nombre de usuario para inicio de sesión." },
+        "password": { "type": "string", "description": "Contraseña (texto plano para este prototipo)." },
+        "email": { "type": "string", "format": "email" },
+        "cargo": { "type": "string", "enum": ["superadmin", "admin", "alguacil"] },
+        "sedeId": { "type": "string", "description": "ID de la sede a la que pertenece (nulo para superadmin)." },
+        "creadoEn": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nombre", "usuario", "password", "cargo"]
+    },
+    "Reporte": {
+      "title": "Reporte",
+      "description": "Registro de audiencia judicial.",
+      "type": "object",
+      "properties": {
+        "fecha": { "type": "string", "format": "date" },
+        "expediente": { "type": "string" },
+        "tribunal": { "type": "string" },
+        "sala": { "type": "string" },
+        "juez": { "type": "string" },
+        "fiscal": { "type": "string" },
+        "conclusion": { "type": "string" },
+        "sedeId": { "type": "string" },
+        "creadoPor": { "type": "string" },
+        "creadoEn": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fecha", "expediente", "sedeId", "creadoPor"]
+    },
+    "Lista": {
+      "title": "Lista",
+      "description": "Valores predefinidos para formularios (jueces, tribunales, etc) por sede.",
+      "type": "object",
+      "properties": {
+        "sedeId": { "type": "string" },
+        "tipo": { "type": "string", "enum": ["tribunales", "jueces", "fiscalias"] },
+        "valores": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["sedeId", "tipo", "valores"]
+    }
+  },
+  "firestore": {
+    "/sedes/{sedeId}": { "schema": "Sede", "description": "Colección de sedes judiciales." },
+    "/usuarios/{userId}": { "schema": "Usuario", "description": "Perfiles de usuario." },
+    "/reportes/{reportId}": { "schema": "Reporte", "description": "Reportes de audiencias." },
+    "/listas/{listaId}": { "schema": "Lista", "description": "Listas de configuración por sede." }
+  }
+}
